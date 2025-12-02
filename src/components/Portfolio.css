@@ -1,0 +1,165 @@
+.portfolio {
+    background-color: var(--color-white);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 4rem 3rem;
+    /* Increased vertical gap */
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+    position: relative;
+}
+
+.section-header h2 {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 400;
+    color: var(--color-primary);
+}
+
+.section-header p {
+    font-family: var(--font-heading);
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    display: inline-block;
+}
+
+.section-header p::before,
+.section-header p::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 1px;
+    background-color: var(--color-accent);
+    position: absolute;
+    top: 50%;
+}
+
+.section-header p::before {
+    left: -70px;
+}
+
+.section-header p::after {
+    right: -70px;
+}
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    cursor: pointer;
+}
+
+.card-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    width: 100%;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.view-project {
+    color: var(--color-white);
+    border: 1px solid var(--color-white);
+    padding: 1rem 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+}
+
+.portfolio-card:hover .card-image img {
+    transform: scale(1.08);
+}
+
+.portfolio-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.portfolio-card:hover .view-project {
+    transform: translateY(0);
+}
+
+.card-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    /* Larger title */
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+    font-weight: 400;
+    /* More elegant weight */
+}
+
+.card-meta {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Increased tracking */
+    font-weight: 700;
+}
+
+.separator {
+    color: var(--color-accent);
+}
+
+.portfolio-footer {
+    text-align: center;
+    margin-top: 6rem;
+    /* Increased spacing */
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .section-header h2 {
+        font-size: 2.5rem;
+    }
+
+    .section-header p {
+        font-size: 1.2rem;
+    }
+
+    .section-header p::before,
+    .section-header p::after {
+        display: none;
+    }
+}
